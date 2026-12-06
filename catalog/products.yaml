@@ -1,0 +1,91 @@
+# Nonprofit PC Finder catalog. This file is the source of truth.
+#
+# How to change it: edit on GitHub and open a pull request. CI rejects any
+# product that misses the spec floor (Windows 11 Pro, 16 GB RAM, 512 GB SSD;
+# Macs: 16 GB / 512 GB), so a Home-edition machine cannot slip in.
+#
+# slots: one per wizard outcome. The wizard maps answers to a slot, then shows
+#   the 3 best-ranked products that the nightly link check has not hidden.
+#   fallback: slot to borrow from when every product here is hidden.
+# products: rank 1 shows first. Keep 3 or more per slot so one sold-out item
+#   does not leave the slot empty. Amazon urls: plain /dp/ASIN, no tag
+#   (the app adds the Associates tag when AMAZON_ASSOCIATE_TAG is set).
+#   reviewed_on: the date a volunteer last looked at the listing. Re-review
+#   every 60 days (/admin flags overdue ones).
+
+slots:
+  win-laptop-budget:
+    label: Windows laptop, under $600
+    summary: A refurbished business laptop is the best value and still lasts years.
+    platform: windows
+    fallback: win-laptop-mid
+  win-laptop-mid:
+    label: Windows laptop, $600 to $1,000
+    summary: A new business laptop. This is what we recommend for most staff.
+    platform: windows
+    fallback: win-laptop-budget
+  win-laptop-high:
+    label: Windows laptop, over $1,000
+    summary: Lighter and faster, with longer battery life.
+    platform: windows
+    fallback: win-laptop-mid
+  win-laptop-heavy:
+    label: Windows laptop for heavy work
+    summary: Extra memory (32 GB) for big spreadsheets, photo and video editing, and design.
+    platform: windows
+    min_ram_gb: 32
+    fallback: win-laptop-high
+  win-desktop-budget:
+    label: Windows desktop, under $600
+    summary: A refurbished business desktop for a desk that does not move.
+    platform: windows
+    fallback: win-desktop-mid
+  win-desktop-mid:
+    label: Windows desktop, $600 to $1,000
+    summary: A new business desktop for a front desk or shared office.
+    platform: windows
+    fallback: win-desktop-budget
+  win-desktop-high:
+    label: Windows desktop, over $1,000
+    summary: A faster business desktop.
+    platform: windows
+    fallback: win-desktop-mid
+  win-desktop-heavy:
+    label: Windows desktop for heavy work
+    summary: Extra memory (32 GB) for photo and video editing and design.
+    platform: windows
+    min_ram_gb: 32
+    fallback: win-desktop-high
+  mac-laptop-office:
+    label: MacBook Air
+    summary: For teams that already use Macs. 16 GB memory and 512 GB storage.
+    platform: mac
+    fallback: mac-laptop-heavy
+  mac-laptop-heavy:
+    label: MacBook Pro for heavy work
+    summary: For photo, video, and design work on a Mac.
+    platform: mac
+    fallback: mac-laptop-office
+  mac-desktop:
+    label: Mac mini
+    summary: A small Mac desktop. Add your own monitor, keyboard, and mouse.
+    platform: mac
+    fallback: mac-laptop-office
+
+# Always-working fallbacks shown under the picks.
+# for: windows-laptop | windows-desktop | mac-laptop | mac-desktop | any
+shop_links:
+  - { for: windows-laptop, label: "TechSoup: refurbished Dell laptops for nonprofits", url: "https://www.techsoup.org/search/products/dell/", note: "Needs a free TechSoup nonprofit account." }
+  - { for: windows-laptop, label: "Dell Latitude business laptops", url: "https://www.dell.com/en-us/shop/dell-laptops/sr/laptops/latitude-laptops" }
+  - { for: windows-laptop, label: "Dell deals", url: "https://www.dell.com/en-us/shop/deals/dc" }
+  - { for: windows-laptop, label: "Dell Refurbished", url: "https://www.dellrefurbished.com/" }
+  - { for: windows-laptop, label: "HP business laptops (16 GB, 512 GB SSD)", url: "https://www.hp.com/us-en/shop/vwa/business-solutions/bizcat=Laptop&mem=16-GB&ssd=Yes&stor=512-GB" }
+  - { for: windows-desktop, label: "TechSoup: refurbished Dell computers for nonprofits", url: "https://www.techsoup.org/search/products/dell/", note: "Needs a free TechSoup nonprofit account." }
+  - { for: windows-desktop, label: "Dell OptiPlex business desktops", url: "https://www.dell.com/en-us/shop/desktop-computers/sr/desktops/optiplex-desktops" }
+  - { for: windows-desktop, label: "Dell Refurbished", url: "https://www.dellrefurbished.com/" }
+  - { for: windows-desktop, label: "HP desktops (16 GB, 512 GB SSD)", url: "https://www.hp.com/us-en/shop/vwa/desktops/mem=16-GB&ssd=Yes&stor=512-GB" }
+  - { for: windows-laptop, label: "CTL Reuse Store nonprofit discounts", url: "https://reuse.ctl.net/collections/non-profits", note: "Email your EIN for extra discounts." }
+  - { for: mac-laptop, label: "Apple Certified Refurbished Macs", url: "https://www.apple.com/shop/refurbished/mac" }
+  - { for: mac-desktop, label: "Apple Certified Refurbished Macs", url: "https://www.apple.com/shop/refurbished/mac" }
+
+products: []
