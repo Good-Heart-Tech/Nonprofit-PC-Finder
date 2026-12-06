@@ -6,5 +6,6 @@ const { checkOne } = await import('../lib/checker.js');
 const c = loadCatalog();
 for (const p of c.products) {
   const r = await checkOne(p);
+  await new Promise((ok) => setTimeout(ok, 2000));
   console.log(`${r.kind.padEnd(10)} ${String(r.http).padEnd(4)} ${p.id}  ${r.problems.join('; ')}`);
 }

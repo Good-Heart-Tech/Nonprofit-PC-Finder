@@ -75,17 +75,367 @@ slots:
 # Always-working fallbacks shown under the picks.
 # for: windows-laptop | windows-desktop | mac-laptop | mac-desktop | any
 shop_links:
-  - { for: windows-laptop, label: "TechSoup: refurbished Dell laptops for nonprofits", url: "https://www.techsoup.org/search/products/dell/", note: "Needs a free TechSoup nonprofit account." }
-  - { for: windows-laptop, label: "Dell Latitude business laptops", url: "https://www.dell.com/en-us/shop/dell-laptops/sr/laptops/latitude-laptops" }
-  - { for: windows-laptop, label: "Dell deals", url: "https://www.dell.com/en-us/shop/deals/dc" }
-  - { for: windows-laptop, label: "Dell Refurbished", url: "https://www.dellrefurbished.com/" }
-  - { for: windows-laptop, label: "HP business laptops (16 GB, 512 GB SSD)", url: "https://www.hp.com/us-en/shop/vwa/business-solutions/bizcat=Laptop&mem=16-GB&ssd=Yes&stor=512-GB" }
-  - { for: windows-desktop, label: "TechSoup: refurbished Dell computers for nonprofits", url: "https://www.techsoup.org/search/products/dell/", note: "Needs a free TechSoup nonprofit account." }
-  - { for: windows-desktop, label: "Dell OptiPlex business desktops", url: "https://www.dell.com/en-us/shop/desktop-computers/sr/desktops/optiplex-desktops" }
-  - { for: windows-desktop, label: "Dell Refurbished", url: "https://www.dellrefurbished.com/" }
-  - { for: windows-desktop, label: "HP desktops (16 GB, 512 GB SSD)", url: "https://www.hp.com/us-en/shop/vwa/desktops/mem=16-GB&ssd=Yes&stor=512-GB" }
-  - { for: windows-laptop, label: "CTL Reuse Store nonprofit discounts", url: "https://reuse.ctl.net/collections/non-profits", note: "Email your EIN for extra discounts." }
-  - { for: mac-laptop, label: "Apple Certified Refurbished Macs", url: "https://www.apple.com/shop/refurbished/mac" }
-  - { for: mac-desktop, label: "Apple Certified Refurbished Macs", url: "https://www.apple.com/shop/refurbished/mac" }
+  - for: windows-laptop
+    label: "TechSoup: refurbished Dell computers for nonprofits"
+    url: https://www.techsoup.org/search/products/dell/
+    note: Needs a free TechSoup nonprofit account.
+  - for: windows-laptop
+    label: Dell Refurbished laptops (Windows 11 Pro, 16 GB)
+    url: https://www.dellrefurbished.com/laptops?operating_system[]=Win%2011%20Pro&memory[]=16%20GB
+  - for: windows-laptop
+    label: Dell business deals
+    url: https://www.dell.com/en-us/shop/deals/dc/business-deals
+  - for: windows-laptop
+    label: Dell Latitude business laptops
+    url: https://www.dell.com/en-us/shop/dell-laptops/sr/laptops/latitude-laptops
+  - for: windows-laptop
+    label: CTL Reuse Store (Windows 11 Pro, 16 GB, 512 GB)
+    url: https://reuse.ctl.net/search?q=16GB+512GB+Win+11+Pro&type=product
+  - for: windows-laptop
+    label: HP business laptops (16 GB, 512 GB SSD)
+    url: https://www.hp.com/us-en/shop/vwa/business-solutions/bizcat=Laptop&mem=16-GB&ssd=Yes&stor=512-GB
+  - for: windows-desktop
+    label: "TechSoup: refurbished Dell computers for nonprofits"
+    url: https://www.techsoup.org/search/products/dell/
+    note: Needs a free TechSoup nonprofit account.
+  - for: windows-desktop
+    label: Dell Refurbished desktops (Windows 11 Pro, 16 GB)
+    url: https://www.dellrefurbished.com/desktop-computers?operating_system[]=Win%2011%20Pro&memory[]=16%20GB
+  - for: windows-desktop
+    label: Dell OptiPlex business desktops
+    url: https://www.dell.com/en-us/shop/desktop-computers/sr/desktops/optiplex-desktops
+  - for: windows-desktop
+    label: HP desktops (16 GB, 512 GB SSD)
+    url: https://www.hp.com/us-en/shop/vwa/desktops/mem=16-GB&ssd=Yes&stor=512-GB
+  - for: mac-laptop
+    label: Apple Certified Refurbished Macs
+    url: https://www.apple.com/shop/refurbished/mac
+  - for: mac-desktop
+    label: Apple Certified Refurbished Macs
+    url: https://www.apple.com/shop/refurbished/mac
 
-products: []
+# Launch list researched and link-checked 2026-12-06. Dell Refurbished and
+# CTL units are often single items, so expect churn.
+products:
+  - id: ctl-thinkpad-t14s-g2
+    slot: win-laptop-budget
+    rank: 1
+    name: Lenovo ThinkPad T14s Gen 2
+    source: ctl
+    url: https://reuse.ctl.net/products/lenovo-thinkpad-t14s-gen-2-14-amd-ryzen-7-pro-5850u-512gb-16gb-b-win-11-pro-3
+    os: Windows 11 Pro
+    cpu: AMD Ryzen 7 PRO 5850U
+    ram_gb: 16
+    storage_gb: 512
+    screen: 14 in Full HD
+    condition: refurbished
+    approx_price_usd: 449
+    notes: Grade B refurbished with a 90-day warranty.
+    reviewed_on: 2026-12-06
+  - id: ctl-latitude-5540
+    slot: win-laptop-budget
+    rank: 2
+    name: Dell Latitude 5540
+    source: ctl
+    url: https://reuse.ctl.net/products/dell-latitude-5540-15-6-core-i7-1365u-512gb-16gb-b-win-11-pro
+    os: Windows 11 Pro
+    cpu: Intel Core i7-1365U
+    ram_gb: 16
+    storage_gb: 512
+    screen: 15.6 in Full HD
+    condition: refurbished
+    approx_price_usd: 599
+    notes: Grade B refurbished with a 90-day warranty.
+    reviewed_on: 2026-12-06
+  - id: amazon-elitebook-850-g8
+    slot: win-laptop-budget
+    rank: 3
+    name: HP EliteBook 850 G8
+    source: amazon
+    url: https://www.amazon.com/dp/B0FG321LKK
+    os: Windows 11 Pro
+    cpu: Intel Core i5-1145G7
+    ram_gb: 16
+    storage_gb: 512
+    screen: 15.6 in Full HD
+    condition: refurbished
+    approx_price_usd: 449
+    notes: Amazon Renewed with a 90-day guarantee.
+    reviewed_on: 2026-12-06
+  - id: dellrefurb-latitude-7440
+    slot: win-laptop-mid
+    rank: 1
+    name: Dell Latitude 7440
+    source: dell
+    url: https://www.dellrefurbished.com/item/dell-latitude-7440-000091/dell-latitude-7440/1.html
+    os: Windows 11 Pro
+    cpu: Intel Core i7-1355U
+    ram_gb: 16
+    storage_gb: 512
+    screen: 14 in Full HD+
+    condition: refurbished
+    approx_price_usd: 699
+    notes: Dell Refurbished. Pick the 16 GB / 512 GB option on the page.
+    reviewed_on: 2026-12-06
+  - id: dellrefurb-latitude-7450
+    slot: win-laptop-mid
+    rank: 2
+    name: Dell Latitude 7450
+    source: dell
+    url: https://www.dellrefurbished.com/item/dell-latitude-7450-000024/dell-latitude-7450/1.html
+    os: Windows 11 Pro
+    cpu: Intel Core Ultra 7 155U
+    ram_gb: 16
+    storage_gb: 512
+    screen: 14 in Full HD+
+    condition: refurbished
+    approx_price_usd: 919
+    notes: Dell Refurbished. Pick the 16 GB / 512 GB option on the page.
+    reviewed_on: 2026-12-06
+  - id: dell-pro-14-pc14250
+    slot: win-laptop-high
+    rank: 1
+    name: Dell Pro 14
+    source: dell
+    url: https://www.dell.com/en-us/shop/laptop-computers/spd/dellpro14laptoppc14250/pc14250_so_46
+    os: Windows 11 Pro
+    cpu: Intel Core 5 120U
+    ram_gb: 16
+    storage_gb: 512
+    screen: 14 in Full HD+
+    condition: new
+    approx_price_usd: 1109
+    notes: New from Dell. Deal prices change often.
+    reviewed_on: 2026-12-06
+  - id: dell-pro-14-plus-pb14250
+    slot: win-laptop-high
+    rank: 2
+    name: Dell Pro 14 Plus
+    source: dell
+    url: https://www.dell.com/en-us/shop/laptop-computers/spd/dellproplus14laptoppb14250/pb14250_so_54
+    os: Windows 11 Pro
+    cpu: Intel Core Ultra 7 266V
+    ram_gb: 16
+    storage_gb: 512
+    screen: 14 in Full HD+
+    condition: new
+    approx_price_usd: 1203
+    notes: New from Dell. Deal prices change often.
+    reviewed_on: 2026-12-06
+  - id: dellrefurb-latitude-7440-32gb
+    slot: win-laptop-heavy
+    rank: 1
+    name: Dell Latitude 7440 (32 GB)
+    source: dell
+    url: https://www.dellrefurbished.com/item/dell-latitude-7440-000022/dell-latitude-7440/1.html
+    os: Windows 11 Pro
+    cpu: Intel Core i7-1365U
+    ram_gb: 32
+    storage_gb: 512
+    screen: 14 in Full HD+
+    condition: refurbished
+    approx_price_usd: 729
+    notes: Dell Refurbished. Pick the 32 GB / 512 GB option on the page.
+    reviewed_on: 2026-12-06
+  - id: ctl-zbook-8-g1i
+    slot: win-laptop-heavy
+    rank: 2
+    name: HP ZBook 8 G1i 14
+    source: ctl
+    url: https://reuse.ctl.net/products/hp-zbook-8-g1i-14-touch-ultra-7-265h-512gb-32gb-win-11-pro
+    os: Windows 11 Pro
+    cpu: Intel Core Ultra 7 265H
+    ram_gb: 32
+    storage_gb: 512
+    screen: 14 in Full HD+ touch
+    condition: refurbished
+    approx_price_usd: 999
+    notes: Refurbished workstation with a 90-day warranty.
+    reviewed_on: 2026-12-06
+  - id: amazon-optiplex-3080-micro
+    slot: win-desktop-budget
+    rank: 1
+    name: Dell OptiPlex 3080 Micro
+    source: amazon
+    url: https://www.amazon.com/dp/B0FGDT5CKQ
+    os: Windows 11 Pro
+    cpu: Intel Core i5-10500T
+    ram_gb: 16
+    storage_gb: 512
+    condition: refurbished
+    approx_price_usd: 299
+    notes: Amazon Renewed, sold by Amazon. Add a monitor, keyboard, and mouse.
+    reviewed_on: 2026-12-06
+  - id: amazon-optiplex-5070-micro
+    slot: win-desktop-budget
+    rank: 2
+    name: Dell OptiPlex 5070 Micro
+    source: amazon
+    url: https://www.amazon.com/dp/B0B6246Q7R
+    os: Windows 11 Pro
+    cpu: Intel Core i5-9500T
+    ram_gb: 16
+    storage_gb: 512
+    condition: refurbished
+    approx_price_usd: 263
+    notes: Amazon Renewed with a 90-day guarantee. Older model.
+    reviewed_on: 2026-12-06
+  - id: dellrefurb-optiplex-7010-sff
+    slot: win-desktop-mid
+    rank: 1
+    name: Dell OptiPlex 7010 Small Form Factor
+    source: dell
+    url: https://www.dellrefurbished.com/item/dell-optiplex-7010-sff-000022/dell-optiplex-7010-sff/1.html
+    os: Windows 11 Pro
+    cpu: Intel Core i5-13500
+    ram_gb: 16
+    storage_gb: 512
+    condition: refurbished
+    approx_price_usd: 640
+    notes: Dell Refurbished. Pick the 16 GB / 512 GB option on the page.
+    reviewed_on: 2026-12-06
+  - id: dellrefurb-optiplex-7000-sff
+    slot: win-desktop-mid
+    rank: 2
+    name: Dell OptiPlex 7000 Small Form Factor
+    source: dell
+    url: https://www.dellrefurbished.com/item/dell-optiplex-7000-sff-000052/dell-optiplex-7000-sff/1.html
+    os: Windows 11 Pro
+    cpu: Intel Core i7-12700
+    ram_gb: 16
+    storage_gb: 512
+    condition: refurbished
+    approx_price_usd: 939
+    notes: Dell Refurbished. Pick the 16 GB / 512 GB option on the page.
+    reviewed_on: 2026-12-06
+  - id: ctl-xps-8950
+    slot: win-desktop-mid
+    rank: 3
+    name: Dell XPS 8950 Tower
+    source: ctl
+    url: https://reuse.ctl.net/products/dell-xps-8950-mid-tower-core-i7-12700-512gb-16gb-win-11-pro
+    os: Windows 11 Pro
+    cpu: Intel Core i7-12700
+    ram_gb: 16
+    storage_gb: 512
+    condition: refurbished
+    approx_price_usd: 699
+    notes: Refurbished with a 90-day warranty.
+    reviewed_on: 2026-12-06
+  - id: ctl-optiplex-tower-plus-7010
+    slot: win-desktop-heavy
+    rank: 1
+    name: Dell OptiPlex Tower Plus 7010
+    source: ctl
+    url: https://reuse.ctl.net/products/dell-optiplex-plus-7010-core-i9-13900-24-core-512gb-32gb-w11p-rtx-3050-8gb
+    os: Windows 11 Pro
+    cpu: Intel Core i9-13900, RTX 3050
+    ram_gb: 32
+    storage_gb: 512
+    condition: refurbished
+    approx_price_usd: 999
+    notes: Refurbished with a 90-day warranty.
+    reviewed_on: 2026-12-06
+  - id: dell-pro-micro-32gb
+    slot: win-desktop-heavy
+    rank: 2
+    name: Dell Pro Micro Desktop (32 GB)
+    source: dell
+    url: https://www.dell.com/en-us/shop/desktop-computers/spd/dellpromicroqcm1250/ttghf5_so_27
+    os: Windows 11 Pro
+    cpu: Intel Core Ultra 7 265T
+    ram_gb: 32
+    storage_gb: 512
+    condition: new
+    approx_price_usd: 2027
+    notes: New from Dell.
+    reviewed_on: 2026-12-06
+  - id: apple-refurb-mba-13-m5
+    slot: mac-laptop-office
+    rank: 1
+    name: MacBook Air 13 in (M5), refurbished
+    source: apple
+    url: https://www.apple.com/shop/product/fdh74ll/a/Refurbished-13-inch-MacBook-Air-Apple-M5-chip-with-10%E2%80%91Core-CPU-and-8%E2%80%91Core-GPU-Silver
+    os: macOS
+    cpu: Apple M5
+    ram_gb: 16
+    storage_gb: 512
+    screen: 13.6 in
+    condition: refurbished
+    approx_price_usd: 1099
+    notes: Apple Certified Refurbished with a 1-year warranty.
+    reviewed_on: 2026-12-06
+  - id: apple-mba-13-m5
+    slot: mac-laptop-office
+    rank: 2
+    name: MacBook Air 13 in (M5)
+    source: apple
+    url: https://www.apple.com/shop/buy-mac/macbook-air/13-inch-midnight-m5-chip-10-core-cpu-8-core-gpu-16gb-memory-512gb-storage
+    os: macOS
+    cpu: Apple M5
+    ram_gb: 16
+    storage_gb: 512
+    screen: 13.6 in
+    condition: new
+    approx_price_usd: 1299
+    notes: New from Apple.
+    reviewed_on: 2026-12-06
+  - id: apple-refurb-mba-15-m5
+    slot: mac-laptop-office
+    rank: 3
+    name: MacBook Air 15 in (M5), refurbished
+    source: apple
+    url: https://www.apple.com/shop/product/fdv94ll/a/Refurbished-15-inch-MacBook-Air-Apple-M5-chip-with-10%E2%80%91Core-CPU-and-10%E2%80%91Core-GPU-Silver
+    os: macOS
+    cpu: Apple M5
+    ram_gb: 16
+    storage_gb: 512
+    screen: 15.3 in
+    condition: refurbished
+    approx_price_usd: 1269
+    notes: Apple Certified Refurbished. Bigger screen.
+    reviewed_on: 2026-12-06
+  - id: apple-refurb-mbp-14-m5
+    slot: mac-laptop-heavy
+    rank: 1
+    name: MacBook Pro 14 in (M5), refurbished
+    source: apple
+    url: https://www.apple.com/shop/product/g1kj2ll/a/Refurbished-14-inch-MacBook-Pro-Apple-M5-chip-with-10%E2%80%91Core-CPU-and-10%E2%80%91Core-GPU-Nano-texture-display-Space-Black
+    os: macOS
+    cpu: Apple M5
+    ram_gb: 16
+    storage_gb: 1024
+    screen: 14.2 in
+    condition: refurbished
+    approx_price_usd: 1739
+    notes: Apple Certified Refurbished. 1 TB storage.
+    reviewed_on: 2026-12-06
+  - id: apple-mbp-14-m6
+    slot: mac-laptop-heavy
+    rank: 2
+    name: MacBook Pro 14 in (M6)
+    source: apple
+    url: https://www.apple.com/shop/buy-mac/macbook-pro/14-inch-space-black-standard-display-apple-m6-chip-12-core-cpu-12-core-gpu-16gb-memory-1tb-storage
+    os: macOS
+    cpu: Apple M6
+    ram_gb: 16
+    storage_gb: 1024
+    screen: 14.2 in
+    condition: new
+    approx_price_usd: 1999
+    notes: New from Apple. 1 TB storage.
+    reviewed_on: 2026-12-06
+  - id: apple-mac-mini-m6
+    slot: mac-desktop
+    rank: 1
+    name: Mac mini (M6)
+    source: apple
+    url: https://www.apple.com/shop/buy-mac/mac-mini/m6-chip-12-core-cpu-12-core-gpu-16gb-memory-512gb-storage
+    os: macOS
+    cpu: Apple M6
+    ram_gb: 16
+    storage_gb: 512
+    condition: new
+    approx_price_usd: 1099
+    notes: New from Apple. Add a monitor, keyboard, and mouse.
+    reviewed_on: 2026-12-06
