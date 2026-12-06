@@ -62,8 +62,8 @@ npm run check-links     # one-off link check from your machine
 
 ## Hosting
 
-- Sliplane, project "GHT Services", builds the `Dockerfile` from `main` with auto-deploy. Volume at `/data`.
-- Cloudflare DNS `pcfinder.nonprofittools.org` (proxied) points to the Sliplane service.
+- Sliplane, project "GHT Services", private service (no public port). Builds the `Dockerfile` from `main` with auto-deploy. Volume at `/data`.
+- Exposed through the Cloudflare tunnel "Sliplane Server Tunnel (Primary)": hostname `pcfinder.nonprofittools.org` routes to `http://nonprofit-pc-finder.internal:3000`.
 - The app allows iframing only from `nonprofittools.org`.
 
 ## Privacy
