@@ -114,7 +114,9 @@ setInterval(() => {
   const { hour, day } = mountainNow();
   if (hour === CHECK_HOUR && lastRunDay !== day) { lastRunDay = day; runChecks(); }
 }, 10 * 60 * 1000).unref();
-if (!getState().lastRun && process.env.CHECK_ON_START !== 'false') setTimeout(runChecks, 60 * 1000).unref();
+// Check soon after start when any product has never been checked (new catalog entries).
+const unchecked = catalog.products.some((p) => !getState().status[p.id]);
+if (unchecked && process.env.CHECK_ON_START !== 'false') setTimeout(runChecks, 60 * 1000).unref();
 
 // ---- Admin page (read-only, no secrets on it)
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
