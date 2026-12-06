@@ -202,7 +202,7 @@ function card(p, isTop, isMac) {
       <p class="muted">${esc(p.condition === 'refurbished' ? 'Refurbished' : 'New')}${p.cpu ? ` &middot; ${esc(p.cpu)}` : ''}</p>
       <ul class="checks">${checks.map(([t, ok]) => `<li class="${ok ? 'ok' : 'no'}">${esc(t)}</li>`).join('')}</ul>
       ${p.notes ? `<p>${esc(p.notes)}</p>` : ''}
-      <p class="price">${p.approx_price_usd ? `About ${fmtMoney(p.approx_price_usd)}` : ''}${checked ? ` <span class="muted">&middot; link checked ${checked}</span>` : ''}</p>
+      <p class="price">${p.approx_price_usd && p.source !== 'amazon' ? `About ${fmtMoney(p.approx_price_usd)}` : ''}${checked ? ` <span class="muted">&middot; link checked ${checked}</span>` : ''}</p>
       <a class="btn" href="${esc(p.href)}" target="_blank" rel="noopener">View at ${esc(p.sourceLabel)}</a>
       <p class="muted small">Prices change often. Confirm the specs on the store page before you buy.</p>
     </article>`;
