@@ -67,7 +67,7 @@ const server = createServer(async (req, res) => {
     if (path.startsWith('/go/')) {
       const id = path.slice(4);
       const target = productsById.get(id)?.url || shopLinks.find((s) => s.id === id)?.url
-        || (id === 'techsoup-program' ? catalog.techsoup_program?.url : null);
+        || catalog.techsoup_links?.[id.replace(/^techsoup-/, '')]?.url;
       if (!target) return send(res, 404, 'Not found');
       bump('clicks', id);
       return send(res, 302, '', 'text/plain', { location: withAmazonTag(target), 'cache-control': 'no-store' });

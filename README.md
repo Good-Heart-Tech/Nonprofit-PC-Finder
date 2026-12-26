@@ -31,7 +31,7 @@ You do not need to update prices by hand. The nightly check reads the store's pr
 - If a price rises above the slot's `max_price_usd`, that pick drops out while others still fit the budget.
 - Amazon prices are read but never shown (Amazon's rules).
 
-**TechSoup** always shows last, under our picks. It blocks automatic checks, so review those prices by hand. Windows slots without a TechSoup computer show `techsoup_program`, the Dell nonprofit discount.
+**TechSoup** always shows last, under our picks. It blocks automatic checks, so review those prices by hand. Every Windows result also links to the matching TechSoup page in `techsoup_links` (laptops, desktops, or 32 GB for heavy work) and to the Dell nonprofit discount.
 
 ## Keeping links and prices fresh
 

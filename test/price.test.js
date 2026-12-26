@@ -46,15 +46,18 @@ test('odd prices are rejected and a price for an old link is not used', () => {
 test('over-budget picks drop out while others fit, and TechSoup stays last', () => {
   const catalog = {
     slots: { 'win-laptop-mid': { label: 'M', platform: 'windows', max_price_usd: 1000 } },
-    techsoup_program: { name: 'Program' },
+    techsoup_links: { laptop: { name: 'Laptops' }, desktop: {}, heavy: { name: '32 GB' }, dell: {} },
     products: ['a', 'b'].map((id, i) => ({ id, url: id, slot: 'win-laptop-mid', rank: i + 1, source: 'dell', approx_price_usd: 900 })),
   };
   const up = (id) => ({ url: id, price_usd: 1100 });
   assert.equal(recommend(catalog, {}, { a: up('a') }).top.id, 'b');
   assert.equal(recommend(catalog, {}, { a: up('a'), b: up('b') }).top.approx_price_usd, 1100);
-  assert.equal(recommend(catalog, {}).techsoup.program, true);
+  assert.equal(recommend(catalog, {}).techsoup.pick, null);
+  assert.equal(recommend(catalog, {}).techsoup.list.href, '/go/techsoup-laptop');
+  assert.equal(recommend(catalog, { use: 'heavy' }).techsoup.list.name, '32 GB');
+  assert.equal(recommend(catalog, { os: 'mac' }).techsoup, null);
   catalog.products.push({ id: 'ts', url: 'ts', slot: 'win-laptop-mid', rank: 1, source: 'techsoup' });
   const r = recommend(catalog, {});
-  assert.equal(r.techsoup.id, 'ts');
+  assert.equal(r.techsoup.pick.id, 'ts');
   assert.ok(![r.top, ...r.backups].some((p) => p.id === 'ts'));
 });

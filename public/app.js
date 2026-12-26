@@ -148,7 +148,7 @@ async function renderResults(answers) {
     ${r.top ? card(r.top, true, isMac) : `
       <section class="callout"><h2>Our picks are being refreshed</h2><p>Use the store links below to shop for a computer that meets the checklist.</p></section>`}
     ${r.backups.length ? `<h2 class="section-title">If that one is sold out</h2><div class="backups">${r.backups.map((b) => card(b, false, isMac)).join('')}</div>` : ''}
-    ${r.techsoup ? `<h2 class="section-title">Also check TechSoup</h2><p>TechSoup offers discounts for nonprofits. You need a free nonprofit account.</p>${r.techsoup.program ? programCard(r.techsoup) : card(r.techsoup, false, isMac)}` : ''}
+    ${r.techsoup ? techsoup(r.techsoup) : ''}
     ${r.shopLinks.length ? `
       <section class="shop">
         <h2 class="section-title">Or browse matching computers</h2>
@@ -207,13 +207,18 @@ function card(p, isTop, isMac) {
     </article>`;
 }
 
-function programCard(p) {
+function techsoup({ pick, list, dell }) {
+  const link = (l, cls = '') => `<a ${cls} href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`;
   return `
+    <h2 class="section-title">Also check TechSoup</h2>
+    <p>TechSoup offers discounts for nonprofits. You need a free nonprofit account.</p>
+    ${pick ? `${card(pick, false, false)}<p>${link(list)}. ${esc(list.notes)}</p>` : `
     <article class="card">
-      <h3>${esc(p.name)}</h3>
-      <p>${esc(p.notes)}</p>
-      <a class="btn" href="${esc(p.href)}" target="_blank" rel="noopener">View at ${esc(p.sourceLabel)}</a>
-    </article>`;
+      <h3>${esc(list.name)}</h3>
+      <p>${esc(list.notes)}</p>
+      ${link(list, 'class="btn"')}
+    </article>`}
+    <p class="muted">Buying several new computers? ${link(dell)} through TechSoup. The request is free. After TechSoup approves it, you buy from Dell.</p>`;
 }
 
 window.addEventListener('popstate', render);

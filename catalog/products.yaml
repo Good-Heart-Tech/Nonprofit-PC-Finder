@@ -79,11 +79,29 @@ slots:
     platform: mac
     fallback: mac-laptop-office
 
-# Shown last when TechSoup has no computer for a Windows slot.
-techsoup_program:
-  name: Dell nonprofit discounts through TechSoup
-  url: https://www.techsoup.org/products/dell-technologies-for-nonprofits-access-to-discounted-rates-g-49865-
-  notes: Ask TechSoup once, at no cost, for access to discounted new Dell computers. Choose Windows 11 Pro, 16 GB of memory, and a 512 GB drive or better.
+# TechSoup pages, shown last on Windows results. TechSoup cannot filter by drive
+# size, so the notes say what to look for. The search only matches exact phrases:
+# "32 gb" works, "laptop 32 gb" finds nothing.
+techsoup_links:
+  laptop:
+    name: Refurbished laptops at TechSoup
+    label: See all TechSoup laptops
+    url: https://www.techsoup.org/refurbished-computers/refurbished-computers-laptop-computers
+    notes: Look for Windows 11, 16 GB of memory, and a 512 GB drive or bigger. Many have only a 256 GB drive, so check before you buy.
+  desktop:
+    name: Refurbished desktops at TechSoup
+    label: See all TechSoup desktops
+    url: https://www.techsoup.org/refurbished-computers/refurbished-computers-desktop-computers
+    notes: Look for Windows 11, 16 GB of memory, and a 512 GB drive or bigger. Many have only a 256 GB drive, so check before you buy.
+  heavy:
+    name: Computers with 32 GB of memory at TechSoup
+    label: See all TechSoup computers with 32 GB
+    url: https://www.techsoup.org/search/products/32%20gb/platform-windows/format-hardware/category-computers%20and%20electronics/
+    notes: This list mixes laptops and desktops. Look for Windows 11 and a 512 GB drive or bigger.
+  dell:
+    name: Dell nonprofit discounts
+    label: Request Dell nonprofit discounts
+    url: https://www.techsoup.org/products/dell-technologies-for-nonprofits-access-to-discounted-rates-g-49865-
 
 # Always-working fallbacks shown under the picks.
 # for: windows-laptop | windows-desktop | mac-laptop | mac-desktop | any
@@ -103,10 +121,6 @@ shop_links:
   - for: windows-laptop
     label: HP business laptops (16 GB, 512 GB SSD)
     url: https://www.hp.com/us-en/shop/vwa/business-solutions/bizcat=Laptop&mem=16-GB&ssd=Yes&stor=512-GB
-  - for: windows-laptop
-    label: "TechSoup: refurbished Dell computers for nonprofits"
-    url: https://www.techsoup.org/search/products/dell/
-    note: Needs a free TechSoup nonprofit account.
   - for: windows-desktop
     label: Dell Refurbished desktops (Windows 11 Pro, 16 GB)
     url: https://www.dellrefurbished.com/desktop-computers?operating_system[]=Win%2011%20Pro&memory[]=16%20GB
@@ -116,10 +130,6 @@ shop_links:
   - for: windows-desktop
     label: HP business desktops (16 GB, 512 GB SSD)
     url: https://www.hp.com/us-en/shop/vwa/business-solutions/bizcat=Desktop&mem=16-GB&ssd=Yes&stor=512-GB
-  - for: windows-desktop
-    label: "TechSoup: refurbished Dell computers for nonprofits"
-    url: https://www.techsoup.org/search/products/dell/
-    note: Needs a free TechSoup nonprofit account.
   - for: mac-laptop
     label: Apple Certified Refurbished Macs
     url: https://www.apple.com/shop/refurbished/mac
@@ -498,7 +508,7 @@ products:
 
 # TechSoup shows last, under our picks. One per slot at most. TechSoup blocks
 # automatic checks, so review these prices by hand. Slots without one show
-# techsoup_program instead.
+# the matching techsoup_links page instead.
   - id: techsoup-latitude-5420
     slot: win-laptop-budget
     rank: 1
