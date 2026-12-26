@@ -4,6 +4,8 @@
 //   /go/<id>           counts the click, then sends the shopper to the store
 //   /admin             link-check status for volunteers (Cloudflare Access sign-in)
 //   /healthz           Sliplane health check
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
@@ -28,6 +30,13 @@ if (catalog.errors.length) {
 const productsById = new Map(catalog.products.map((p) => [p.id, p]));
 const shopLinks = (catalog.shop_links || []).map((s, i) => ({ ...s, id: `shop-${i}` }));
 catalog.shop_links = shopLinks.map((s) => ({ ...s, href: `/go/${s.id}` }));
+
+// Cloudflare and browsers keep app.js and the css for hours. Adding a tag made
+// from each file's contents (app.js?v=1a2b3c4d) makes them fetch it again when it changes.
+const INDEX_HTML = readFileSync(join(PUBLIC, 'index.html'), 'utf8').replace(/"\/([\w-]+\.(?:js|css))"/g, (_, file) => {
+  const v = createHash('sha256').update(readFileSync(join(PUBLIC, file))).digest('hex').slice(0, 8);
+  return `"/${file}?v=${v}"`;
+});
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
 const SECURITY_HEADERS = {
@@ -85,8 +94,9 @@ const server = createServer(async (req, res) => {
     // Static files from public/
     const file = path === '/' ? 'index.html' : normalize(path).replace(/^([/\\])+/, '');
     if (file.includes('..')) return send(res, 400, 'Bad path');
+    if (file === 'index.html') return send(res, 200, INDEX_HTML, TYPES['.html'], { 'cache-control': 'no-cache' });
     const body = await readFile(join(PUBLIC, file));
-    return send(res, 200, body, TYPES[extname(file)] || 'application/octet-stream', { 'cache-control': file === 'index.html' ? 'no-cache' : 'public, max-age=3600' });
+    return send(res, 200, body, TYPES[extname(file)] || 'application/octet-stream', { 'cache-control': 'public, max-age=3600' });
   } catch (err) {
     if (err.code === 'ENOENT' || err.code === 'EISDIR') return send(res, 404, 'Not found');
     console.error(err);

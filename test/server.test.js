@@ -25,6 +25,13 @@ test('a malformed address gets a 400 and the server keeps running', async () => 
     assert.ok(up, 'server did not start');
     assert.equal(await get('//?_eael=1'), 400);
     assert.equal(await get('/healthz'), 200);
+    // Without the ?v= tag, visitors keep the old script for hours after an update.
+    const html = await (await fetch(`http://127.0.0.1:${PORT}/`)).text();
+    for (const file of ['app.js', 'styles.css', 'ght-variables.css']) {
+      const tagged = html.match(new RegExp(`/${file}\\?v=[0-9a-f]{8}`))?.[0];
+      assert.ok(tagged, `${file} has no version tag`);
+      assert.equal(await get(tagged), 200);
+    }
   } finally {
     child.kill();
   }
