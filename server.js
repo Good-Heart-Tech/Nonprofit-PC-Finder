@@ -49,7 +49,9 @@ function withAmazonTag(url) {
 }
 
 const server = createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://local');
+  // Bots send addresses like "//?x=1" that URL cannot read. Answer 400 instead of crashing.
+  let url;
+  try { url = new URL(req.url, 'http://local'); } catch { return send(res, 400, 'Bad address'); }
   const path = url.pathname;
   try {
     if (path === '/healthz') return send(res, 200, JSON.stringify({ ok: true, sha: GIT_SHA, products: catalog.products.length, lastCheck: getState().lastRun }), 'application/json');
