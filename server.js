@@ -2,7 +2,7 @@
 //   /                  the wizard (public/index.html + app.js)
 //   /api/recommend     answers -> picks (JSON)
 //   /go/<id>           counts the click, then sends the shopper to the store
-//   /admin             link-check status for volunteers (read-only)
+//   /admin             link-check status for volunteers (Cloudflare Access sign-in)
 //   /healthz           Sliplane health check
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -10,6 +10,7 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadCatalog, reviewDue } from './lib/catalog.js';
 import { recommend, SOURCE_LABELS } from './lib/recommend.js';
+import { currentPrice } from './lib/price.js';
 import { getState, bump } from './lib/store.js';
 import { checkAll } from './lib/checker.js';
 
@@ -65,7 +66,8 @@ const server = createServer(async (req, res) => {
 
     if (path.startsWith('/go/')) {
       const id = path.slice(4);
-      const target = productsById.get(id)?.url || shopLinks.find((s) => s.id === id)?.url;
+      const target = productsById.get(id)?.url || shopLinks.find((s) => s.id === id)?.url
+        || (id === 'techsoup-program' ? catalog.techsoup_program?.url : null);
       if (!target) return send(res, 404, 'Not found');
       bump('clicks', id);
       return send(res, 302, '', 'text/plain', { location: withAmazonTag(target), 'cache-control': 'no-store' });
@@ -116,8 +118,8 @@ setInterval(() => {
   const { hour, day } = mountainNow();
   if (hour === CHECK_HOUR && lastRunDay !== day) { lastRunDay = day; runChecks(); }
 }, 10 * 60 * 1000).unref();
-// Check soon after start when any product has never been checked (new catalog entries).
-const unchecked = catalog.products.some((p) => !getState().status[p.id]);
+// Check soon after start when any product or link is new to us.
+const unchecked = catalog.products.some((p) => getState().status[p.id]?.url !== p.url);
 if (unchecked && process.env.CHECK_ON_START !== 'false') setTimeout(runChecks, 60 * 1000).unref();
 
 // ---- Admin page (read-only, no secrets on it)
@@ -126,8 +128,9 @@ function adminPage() {
   const st = getState();
   const rows = catalog.products.map((p) => {
     const s = st.status[p.id] || {};
+    const { price } = currentPrice(p, s);
     const due = reviewDue(p) ? '<b>review due</b>' : esc(p.reviewed_on);
-    return `<tr class="st-${esc(s.state || 'unchecked')}"><td>${esc(p.slot)}</td><td>${esc(p.rank)}</td><td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a></td><td>${esc(SOURCE_LABELS[p.source])}</td><td>${esc(s.state || 'unchecked')}</td><td>${esc((s.problems || []).join('; '))}</td><td>${esc(s.checked_at?.slice(0, 16).replace('T', ' '))}</td><td>${due}</td><td>${st.clicks[p.id] || 0}</td></tr>`;
+    return `<tr class="st-${esc(s.state || 'unchecked')}"><td>${esc(p.slot)}</td><td>${esc(p.rank)}</td><td><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a></td><td>${esc(SOURCE_LABELS[p.source])}</td><td>$${esc(price)}${s.price_usd ? '' : ' (catalog)'}</td><td>${esc(s.state || 'unchecked')}</td><td>${esc((s.problems || []).join('; '))}</td><td>${esc(s.checked_at?.slice(0, 16).replace('T', ' '))}</td><td>${due}</td><td>${st.clicks[p.id] || 0}</td></tr>`;
   }).join('');
   const results = Object.entries(st.results).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)}: ${v}`).join(' &middot; ');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PC Finder admin</title><link rel="stylesheet" href="/ght-variables.css"><link rel="stylesheet" href="/styles.css"></head>
@@ -135,7 +138,7 @@ function adminPage() {
 <p>Last check: ${esc(st.lastRun || 'never')} (nightly at ${CHECK_HOUR}:00 Mountain). Build ${esc(GIT_SHA.slice(0, 7))}. To change products, edit <code>catalog/products.yaml</code> in GitHub.</p>
 <form method="post" action="/admin/check"><button class="btn" type="submit">Check all links now</button></form>
 <p>Results shown by slot: ${results || 'none yet'}</p>
-<div class="table-wrap"><table><thead><tr><th>Slot</th><th>Rank</th><th>Product</th><th>Source</th><th>State</th><th>Problems</th><th>Checked (UTC)</th><th>Reviewed</th><th>Clicks</th></tr></thead><tbody>${rows}</tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Slot</th><th>Rank</th><th>Product</th><th>Source</th><th>Price</th><th>State</th><th>Problems</th><th>Checked (UTC)</th><th>Reviewed</th><th>Clicks</th></tr></thead><tbody>${rows}</tbody></table></div>
 </main></body></html>`;
 }
 

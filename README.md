@@ -23,15 +23,25 @@ All products live in [`catalog/products.yaml`](catalog/products.yaml).
 
 Keep 3 or more products per slot. Set `reviewed_on` to the date you checked the listing. Entries older than 60 days are flagged on `/admin`.
 
-## Keeping links fresh
+## Prices
 
-A link check runs nightly at 3:00 Mountain time (and about 1 minute after the first start):
+You do not need to update prices by hand. The nightly check reads the store's price for the exact version we list ([`lib/price.js`](lib/price.js)) and shows it with the date it was read. `approx_price_usd` in the catalog is the starting point, used until a price has been read.
+
+- A price less than half or more than double the catalog price is treated as a misread. The old price stays and `/admin` flags it.
+- If a price rises above the slot's `max_price_usd`, that pick drops out while others still fit the budget.
+- Amazon prices are read but never shown (Amazon's rules).
+
+**TechSoup** always shows last, under our picks. It blocks automatic checks, so review those prices by hand. Windows slots without a TechSoup computer show `techsoup_program`, the Dell nonprofit discount.
+
+## Keeping links and prices fresh
+
+A link check runs nightly at 3:00 Mountain time (and about 1 minute after a deploy with new links):
 
 | Result | Meaning | Shown? |
 |---|---|---|
 | ok | Page loads, looks in stock | Yes |
-| warn | Specs or price not found as expected, or 1 bad check | Yes, a volunteer should look |
-| unverified | The store blocked the check (common for Amazon, Dell, HP) | Yes |
+| warn | Specs or price not found, price over budget, or 1 bad check | Yes, a volunteer should look |
+| unverified | The store blocked the check (always for TechSoup) | Yes |
 | hidden | Gone, out of stock, or redirected away 2 nights in a row | No, the next product moves up |
 
 Status changes and empty slots post to Teams when `TEAMS_WEBHOOK_URL` is set. `/admin` shows every product's status and has a "check now" button (limited to once per 15 minutes).
@@ -64,6 +74,7 @@ npm run check-links     # one-off link check from your machine
 
 - Sliplane, project "GHT Services", private service (no public port). Builds the `Dockerfile` from `main` with auto-deploy. Volume at `/data`.
 - Exposed through the Cloudflare tunnel "Sliplane Server Tunnel (Primary)": hostname `pcfinder.nonprofittools.org` routes to `http://nonprofit-pc-finder.internal:3000`.
+- `/admin` is behind Cloudflare Access (app "PC Finder admin", policy "Default GHT (new)"). The rest of the site is public.
 - The app allows iframing only from `nonprofittools.org`.
 
 ## Privacy

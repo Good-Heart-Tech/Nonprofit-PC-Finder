@@ -31,7 +31,7 @@ const QUESTIONS = [
     key: 'b',
     title: 'What is your budget per computer?',
     options: [
-      { value: 'mid', label: '$600 to $1,000', recommended: true, why: 'New business-grade computers that last 4 to 5 years.' },
+      { value: 'mid', label: '$600 to $1,000', recommended: true, why: 'Newer business-grade computers, usually refurbished.' },
       { value: 'budget', label: 'Under $600', why: 'Refurbished business computers. Still a great choice.' },
       { value: 'high', label: 'Over $1,000', why: 'Lighter, faster, longer battery life.' },
     ],
@@ -148,6 +148,7 @@ async function renderResults(answers) {
     ${r.top ? card(r.top, true, isMac) : `
       <section class="callout"><h2>Our picks are being refreshed</h2><p>Use the store links below to shop for a computer that meets the checklist.</p></section>`}
     ${r.backups.length ? `<h2 class="section-title">If that one is sold out</h2><div class="backups">${r.backups.map((b) => card(b, false, isMac)).join('')}</div>` : ''}
+    ${r.techsoup ? `<h2 class="section-title">Also check TechSoup</h2><p>TechSoup offers discounts for nonprofits. You need a free nonprofit account.</p>${r.techsoup.program ? programCard(r.techsoup) : card(r.techsoup, false, isMac)}` : ''}
     ${r.shopLinks.length ? `
       <section class="shop">
         <h2 class="section-title">Or browse matching computers</h2>
@@ -194,7 +195,10 @@ function card(p, isTop, isMac) {
     ? [['Apple M-series chip', true], [`${p.ram_gb} GB memory`, p.ram_gb >= 16], [`${p.storage_gb} GB storage`, p.storage_gb >= 512]]
     : [[p.os, p.os === 'Windows 11 Pro'], [`${p.ram_gb} GB RAM`, p.ram_gb >= 16], [`${p.storage_gb >= 1024 ? p.storage_gb / 1024 + ' TB' : p.storage_gb + ' GB'} SSD`, p.storage_gb >= 512]];
   if (p.screen) checks.push([p.screen, true]);
-  const checked = p.checked_at ? new Date(p.checked_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : null;
+  // A plain date like 2026-12-26 means midnight UTC, which is the day before in Boise. Use noon.
+  const day = p.price_checked?.length === 10 ? `${p.price_checked}T12:00` : p.price_checked;
+  const checked = day ? new Date(day).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : null;
+  const showPrice = p.approx_price_usd && p.source !== 'amazon'; // Amazon's rules do not let us show prices
   return `
     <article class="card${isTop ? ' card-top' : ''}">
       ${isTop ? '<p class="eyebrow">Top pick</p>' : ''}
@@ -202,9 +206,18 @@ function card(p, isTop, isMac) {
       <p class="muted">${esc(p.condition === 'refurbished' ? 'Refurbished' : 'New')}${p.cpu ? ` &middot; ${esc(p.cpu)}` : ''}</p>
       <ul class="checks">${checks.map(([t, ok]) => `<li class="${ok ? 'ok' : 'no'}">${esc(t)}</li>`).join('')}</ul>
       ${p.notes ? `<p>${esc(p.notes)}</p>` : ''}
-      <p class="price">${p.approx_price_usd && p.source !== 'amazon' ? `About ${fmtMoney(p.approx_price_usd)}` : ''}${checked ? ` <span class="muted">&middot; link checked ${checked}</span>` : ''}</p>
+      <p class="price">${showPrice ? `About ${fmtMoney(p.approx_price_usd)}` : 'See the price at Amazon'}${checked && showPrice ? ` <span class="muted">&middot; checked ${checked}</span>` : ''}</p>
       <a class="btn" href="${esc(p.href)}" target="_blank" rel="noopener">View at ${esc(p.sourceLabel)}</a>
       <p class="muted small">Prices change often. Confirm the specs on the store page before you buy.</p>
+    </article>`;
+}
+
+function programCard(p) {
+  return `
+    <article class="card">
+      <h3>${esc(p.name)}</h3>
+      <p>${esc(p.notes)}</p>
+      <a class="btn" href="${esc(p.href)}" target="_blank" rel="noopener">View at ${esc(p.sourceLabel)}</a>
     </article>`;
 }
 

@@ -7,9 +7,12 @@
 # slots: one per wizard outcome. The wizard maps answers to a slot, then shows
 #   the 3 best-ranked products that the nightly link check has not hidden.
 #   fallback: slot to borrow from when every product here is hidden.
+#   max_price_usd: picks that rise above this drop out while others fit.
 # products: rank 1 shows first. Keep 3 or more per slot so one sold-out item
 #   does not leave the slot empty. Amazon urls: plain /dp/ASIN, no tag
 #   (the app adds the Associates tag when AMAZON_ASSOCIATE_TAG is set).
+#   approx_price_usd: a starting point. The nightly check reads the store's
+#   price for the exact version and shows that instead.
 #   reviewed_on: the date a volunteer last looked at the listing. Re-review
 #   every 60 days (/admin flags overdue ones).
 
@@ -17,11 +20,13 @@ slots:
   win-laptop-budget:
     label: Windows laptop, under $600
     summary: A refurbished business laptop is the best value and still lasts years.
+    max_price_usd: 600
     platform: windows
     fallback: win-laptop-mid
   win-laptop-mid:
     label: Windows laptop, $600 to $1,000
-    summary: A new business laptop. This is what we recommend for most staff.
+    summary: A newer business laptop, usually refurbished. This is what we recommend for most staff.
+    max_price_usd: 1000
     platform: windows
     fallback: win-laptop-budget
   win-laptop-high:
@@ -38,11 +43,13 @@ slots:
   win-desktop-budget:
     label: Windows desktop, under $600
     summary: A refurbished business desktop for a desk that does not move.
+    max_price_usd: 600
     platform: windows
     fallback: win-desktop-mid
   win-desktop-mid:
     label: Windows desktop, $600 to $1,000
-    summary: A new business desktop for a front desk or shared office.
+    summary: A newer business desktop, usually refurbished, for a front desk or shared office.
+    max_price_usd: 1000
     platform: windows
     fallback: win-desktop-budget
   win-desktop-high:
@@ -72,13 +79,15 @@ slots:
     platform: mac
     fallback: mac-laptop-office
 
+# Shown last when TechSoup has no computer for a Windows slot.
+techsoup_program:
+  name: Dell nonprofit discounts through TechSoup
+  url: https://www.techsoup.org/products/dell-technologies-for-nonprofits-access-to-discounted-rates-g-49865-
+  notes: Ask TechSoup once, at no cost, for access to discounted new Dell computers. Choose Windows 11 Pro, 16 GB of memory, and a 512 GB drive or better.
+
 # Always-working fallbacks shown under the picks.
 # for: windows-laptop | windows-desktop | mac-laptop | mac-desktop | any
 shop_links:
-  - for: windows-laptop
-    label: "TechSoup: refurbished Dell computers for nonprofits"
-    url: https://www.techsoup.org/search/products/dell/
-    note: Needs a free TechSoup nonprofit account.
   - for: windows-laptop
     label: Dell Refurbished laptops (Windows 11 Pro, 16 GB)
     url: https://www.dellrefurbished.com/laptops?operating_system[]=Win%2011%20Pro&memory[]=16%20GB
@@ -86,15 +95,15 @@ shop_links:
     label: Dell business deals
     url: https://www.dell.com/en-us/shop/deals/dc/business-deals
   - for: windows-laptop
-    label: Dell Latitude business laptops
-    url: https://www.dell.com/en-us/shop/dell-laptops/sr/laptops/latitude-laptops
+    label: Dell Pro business laptops
+    url: https://www.dell.com/en-us/shop/laptop-computers/scr/laptop/appref=dell-pro-product-line
   - for: windows-laptop
     label: CTL Reuse Store (Windows 11 Pro, 16 GB, 512 GB)
     url: https://reuse.ctl.net/search?q=16GB+512GB+Win+11+Pro&type=product
   - for: windows-laptop
     label: HP business laptops (16 GB, 512 GB SSD)
     url: https://www.hp.com/us-en/shop/vwa/business-solutions/bizcat=Laptop&mem=16-GB&ssd=Yes&stor=512-GB
-  - for: windows-desktop
+  - for: windows-laptop
     label: "TechSoup: refurbished Dell computers for nonprofits"
     url: https://www.techsoup.org/search/products/dell/
     note: Needs a free TechSoup nonprofit account.
@@ -102,11 +111,15 @@ shop_links:
     label: Dell Refurbished desktops (Windows 11 Pro, 16 GB)
     url: https://www.dellrefurbished.com/desktop-computers?operating_system[]=Win%2011%20Pro&memory[]=16%20GB
   - for: windows-desktop
-    label: Dell OptiPlex business desktops
-    url: https://www.dell.com/en-us/shop/desktop-computers/sr/desktops/optiplex-desktops
+    label: Dell Pro business desktops
+    url: https://www.dell.com/en-us/shop/desktop-computers/scr/desktop/appref=dell-pro-product-line
   - for: windows-desktop
-    label: HP desktops (16 GB, 512 GB SSD)
-    url: https://www.hp.com/us-en/shop/vwa/desktops/mem=16-GB&ssd=Yes&stor=512-GB
+    label: HP business desktops (16 GB, 512 GB SSD)
+    url: https://www.hp.com/us-en/shop/vwa/business-solutions/bizcat=Desktop&mem=16-GB&ssd=Yes&stor=512-GB
+  - for: windows-desktop
+    label: "TechSoup: refurbished Dell computers for nonprofits"
+    url: https://www.techsoup.org/search/products/dell/
+    note: Needs a free TechSoup nonprofit account.
   - for: mac-laptop
     label: Apple Certified Refurbished Macs
     url: https://www.apple.com/shop/refurbished/mac
@@ -481,4 +494,64 @@ products:
     condition: new
     approx_price_usd: 1099
     notes: New from Apple. Add a monitor, keyboard, and mouse.
+    reviewed_on: 2026-12-26
+
+# TechSoup shows last, under our picks. One per slot at most. TechSoup blocks
+# automatic checks, so review these prices by hand. Slots without one show
+# techsoup_program instead.
+  - id: techsoup-latitude-5420
+    slot: win-laptop-budget
+    rank: 1
+    name: Dell Latitude 5420
+    source: techsoup
+    url: https://www.techsoup.org/products/dell-latitude-5420-laptop-intel-core-i5-1135g7-windows-11-hw-60871-
+    os: Windows 11 Pro
+    cpu: Intel Core i5-1135G7
+    ram_gb: 32
+    storage_gb: 1024
+    condition: refurbished
+    approx_price_usd: 575
+    notes: Comes with a two-year warranty. TechSoup calls the price an admin fee.
+    reviewed_on: 2026-12-26
+  - id: techsoup-latitude-5420-heavy
+    slot: win-laptop-heavy
+    rank: 1
+    name: Dell Latitude 5420 (32 GB)
+    source: techsoup
+    url: https://www.techsoup.org/products/dell-latitude-5420-laptop-intel-core-i5-1135g7-windows-11-hw-60871-
+    os: Windows 11 Pro
+    cpu: Intel Core i5-1135G7
+    ram_gb: 32
+    storage_gb: 1024
+    condition: refurbished
+    approx_price_usd: 575
+    notes: Comes with a two-year warranty. TechSoup calls the price an admin fee.
+    reviewed_on: 2026-12-26
+  - id: techsoup-optiplex-7070
+    slot: win-desktop-budget
+    rank: 1
+    name: Dell OptiPlex 7070
+    source: techsoup
+    url: https://www.techsoup.org/products/dell-optiplex-7070-desktop-core-i5-8500-windows-11-hw-59789-
+    os: Windows 11 Pro
+    cpu: Intel Core i5-8500
+    ram_gb: 16
+    storage_gb: 512
+    condition: refurbished
+    approx_price_usd: 345
+    notes: Comes with a two-year warranty. TechSoup calls the price an admin fee.
+    reviewed_on: 2026-12-26
+  - id: techsoup-optiplex-5070
+    slot: win-desktop-mid
+    rank: 1
+    name: Dell OptiPlex 5070
+    source: techsoup
+    url: https://www.techsoup.org/products/dell-optiplex-5070-desktop-core-i5-9400-windows-11-hw-58136-
+    os: Windows 11 Pro
+    cpu: Intel Core i5-9400
+    ram_gb: 32
+    storage_gb: 1024
+    condition: refurbished
+    approx_price_usd: 569
+    notes: Comes with a two-year warranty. TechSoup calls the price an admin fee.
     reviewed_on: 2026-12-26

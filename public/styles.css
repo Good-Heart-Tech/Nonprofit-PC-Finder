@@ -83,7 +83,7 @@ legend { padding: 0; }
 table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--ght-palette-primary-tint); vertical-align: top; }
 tr.st-hidden td { opacity: 0.6; text-decoration: line-through; }
-tr.st-warn td:nth-child(5), tr.st-hidden td:nth-child(5) { font-weight: var(--ght-font-weight-bold); }
+tr.st-warn td:nth-child(6), tr.st-hidden td:nth-child(6) { font-weight: var(--ght-font-weight-bold); }
 
 @media print {
   .nav, .btn, .site-footer, .callout-primary { display: none; }

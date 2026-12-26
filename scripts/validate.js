@@ -6,7 +6,7 @@ const c = loadCatalog();
 const due = (c.products || []).filter((p) => reviewDue(p));
 for (const p of due) console.warn(`review due: ${p.id} (reviewed_on ${p.reviewed_on})`);
 for (const id of Object.keys(c.slots)) {
-  const n = c.products.filter((p) => p.slot === id).length;
+  const n = c.products.filter((p) => p.slot === id && p.source !== 'techsoup').length;
   if (n < 2) console.warn(`thin slot: ${id} has ${n} product(s); aim for 3`);
 }
 if (c.errors.length) {
