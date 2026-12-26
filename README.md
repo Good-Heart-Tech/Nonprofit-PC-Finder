@@ -74,7 +74,7 @@ npm run check-links     # one-off link check from your machine
 
 - Sliplane, project "GHT Services", private service (no public port). Builds the `Dockerfile` from `main` with auto-deploy. Volume at `/data`.
 - Exposed through the Cloudflare tunnel "Sliplane Server Tunnel (Primary)": hostname `pcfinder.nonprofittools.org` routes to `http://nonprofit-pc-finder.internal:3000`.
-- `/admin` is behind Cloudflare Access (app "PC Finder admin", policy "Default GHT (new)"). The rest of the site is public.
+- `/admin` is behind Cloudflare Access (app "Nonprofit PC Finder - admin", policy "Default GHT (new)"). The rest of the site is public.
 - The app allows iframing only from `nonprofittools.org`.
 
 ## Privacy
