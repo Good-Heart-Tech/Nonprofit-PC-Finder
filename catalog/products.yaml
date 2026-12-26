@@ -322,6 +322,48 @@ products:
     approx_price_usd: 699
     notes: Refurbished with a 90-day warranty.
     reviewed_on: 2026-12-06
+  - id: dell-pro-slim-qcs1250
+    slot: win-desktop-high
+    rank: 1
+    name: Dell Pro Slim Desktop
+    source: dell
+    url: https://www.dell.com/en-us/shop/desktop-computers/spd/dellproslimqcs1250/qcs1250_so_18
+    os: Windows 11 Pro
+    cpu: Intel Core i5-14500
+    ram_gb: 16
+    storage_gb: 512
+    condition: new
+    approx_price_usd: 1385
+    notes: New from Dell. Monitor not included.
+    reviewed_on: 2026-12-26
+  - id: dell-pro-micro-i7
+    slot: win-desktop-high
+    rank: 2
+    name: Dell Pro Micro Desktop
+    source: dell
+    url: https://www.dell.com/en-us/shop/desktop-computers/spd/dellpromicroqcm1250/ttghf5_so_1
+    os: Windows 11 Pro
+    cpu: Intel Core i7-14700T
+    ram_gb: 16
+    storage_gb: 512
+    condition: new
+    approx_price_usd: 1491
+    notes: New from Dell. Very small. Monitor not included.
+    reviewed_on: 2026-12-26
+  - id: dell-pro-slim-plus-qbs1250
+    slot: win-desktop-high
+    rank: 3
+    name: Dell Pro Slim Plus Desktop
+    source: dell
+    url: https://www.dell.com/en-us/shop/desktop-computers/spd/dellproslimplusqbs1250/offer_so_6
+    os: Windows 11 Pro
+    cpu: Intel Core Ultra 5 235
+    ram_gb: 16
+    storage_gb: 512
+    condition: new
+    approx_price_usd: 1819
+    notes: New from Dell. Has a DVD drive. Monitor not included.
+    reviewed_on: 2026-12-26
   - id: ctl-optiplex-tower-plus-7010
     slot: win-desktop-heavy
     rank: 1
