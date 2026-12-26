@@ -171,11 +171,6 @@ async function renderResults(answers) {
         <h2>Using it at a desk with monitors?</h2>
         <p>A Plugable dock connects your monitors, keyboard, mouse, and internet with one cable. See our <a href="https://learn.goodhearttech.org/tech-recommendations/hardware/computers-and-servers#docking-stations-dual-monitors-mixed-laptops" target="_blank" rel="noopener">dock picks</a>.</p>
       </section>` : ''}
-    <section class="callout callout-primary">
-      <h2>Want help setting it up?</h2>
-      <p>Good Heart Tech volunteers set up nonprofit computers for free, so they are secure from day one.</p>
-      <a class="btn" href="https://goodhearttech.org/for-nonprofits" target="_blank" rel="noopener">Get free help</a>
-    </section>
     <div class="nav nav-results">
       <button type="button" class="btn btn-secondary" id="restart">Start over</button>
       <button type="button" class="btn btn-secondary" id="copy">Copy link to these results</button>
