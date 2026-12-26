@@ -114,7 +114,7 @@ shop_links:
     label: Apple Certified Refurbished Macs
     url: https://www.apple.com/shop/refurbished/mac
 
-# Launch list researched and link-checked 2026-12-06. Dell Refurbished and
+# Prices and specs last checked against each store page 2026-12-26. Dell Refurbished and
 # CTL units are often single items, so expect churn.
 products:
   - id: ctl-thinkpad-t14s-g2
@@ -131,25 +131,10 @@ products:
     condition: refurbished
     approx_price_usd: 449
     notes: Grade B refurbished with a 90-day warranty.
-    reviewed_on: 2026-12-06
-  - id: ctl-latitude-5540
-    slot: win-laptop-budget
-    rank: 2
-    name: Dell Latitude 5540
-    source: ctl
-    url: https://reuse.ctl.net/products/dell-latitude-5540-15-6-core-i7-1365u-512gb-16gb-b-win-11-pro
-    os: Windows 11 Pro
-    cpu: Intel Core i7-1365U
-    ram_gb: 16
-    storage_gb: 512
-    screen: 15.6 in Full HD
-    condition: refurbished
-    approx_price_usd: 599
-    notes: Grade B refurbished with a 90-day warranty.
-    reviewed_on: 2026-12-06
+    reviewed_on: 2026-12-26
   - id: amazon-elitebook-850-g8
     slot: win-laptop-budget
-    rank: 3
+    rank: 2
     name: HP EliteBook 850 G8
     source: amazon
     url: https://www.amazon.com/dp/B0FG321LKK
@@ -159,9 +144,9 @@ products:
     storage_gb: 512
     screen: 15.6 in Full HD
     condition: refurbished
-    approx_price_usd: 449
+    approx_price_usd: 418
     notes: Amazon Renewed with a 90-day guarantee.
-    reviewed_on: 2026-12-06
+    reviewed_on: 2026-12-26
   - id: dellrefurb-latitude-7440
     slot: win-laptop-mid
     rank: 1
@@ -174,9 +159,9 @@ products:
     storage_gb: 512
     screen: 14 in Full HD+
     condition: refurbished
-    approx_price_usd: 699
+    approx_price_usd: 879
     notes: Dell Refurbished. Pick the 16 GB / 512 GB option on the page.
-    reviewed_on: 2026-12-06
+    reviewed_on: 2026-12-26
   - id: dellrefurb-latitude-7450
     slot: win-laptop-mid
     rank: 2
@@ -191,37 +176,52 @@ products:
     condition: refurbished
     approx_price_usd: 919
     notes: Dell Refurbished. Pick the 16 GB / 512 GB option on the page.
-    reviewed_on: 2026-12-06
-  - id: dell-pro-14-pc14250
+    reviewed_on: 2026-12-26
+  - id: dellrefurb-latitude-5440
+    slot: win-laptop-mid
+    rank: 3
+    name: Dell Latitude 5440
+    source: dell
+    url: https://www.dellrefurbished.com/item/dell-latitude-5440-000037/dell-latitude-5440/1.html
+    os: Windows 11 Pro
+    cpu: Intel Core i5-1345U
+    ram_gb: 16
+    storage_gb: 512
+    screen: 14 in Full HD
+    condition: refurbished
+    approx_price_usd: 979
+    notes: Dell Refurbished, Grade B. Pick the i5-1345U, 16 GB / 512 GB option on the page.
+    reviewed_on: 2026-12-26
+  - id: dell-pro-14-plus-236v
     slot: win-laptop-high
     rank: 1
-    name: Dell Pro 14
-    source: dell
-    url: https://www.dell.com/en-us/shop/laptop-computers/spd/dellpro14laptoppc14250/pc14250_so_46
-    os: Windows 11 Pro
-    cpu: Intel Core 5 120U
-    ram_gb: 16
-    storage_gb: 512
-    screen: 14 in Full HD+
-    condition: new
-    approx_price_usd: 1109
-    notes: New from Dell. Deal prices change often.
-    reviewed_on: 2026-12-06
-  - id: dell-pro-14-plus-pb14250
-    slot: win-laptop-high
-    rank: 2
     name: Dell Pro 14 Plus
     source: dell
-    url: https://www.dell.com/en-us/shop/laptop-computers/spd/dellproplus14laptoppb14250/pb14250_so_54
+    url: https://www.dell.com/en-us/shop/laptop-computers/spd/dellproplus14laptoppb14250/pb14250_so_49
     os: Windows 11 Pro
-    cpu: Intel Core Ultra 7 266V
+    cpu: Intel Core Ultra 5 236V
     ram_gb: 16
     storage_gb: 512
     screen: 14 in Full HD+
     condition: new
-    approx_price_usd: 1203
+    approx_price_usd: 1305
     notes: New from Dell. Deal prices change often.
-    reviewed_on: 2026-12-06
+    reviewed_on: 2026-12-26
+  - id: dell-pro-14-225u
+    slot: win-laptop-high
+    rank: 2
+    name: Dell Pro 14
+    source: dell
+    url: https://www.dell.com/en-us/shop/laptop-computers/spd/dellpro14laptoppc14250/pc14250_so_15
+    os: Windows 11 Pro
+    cpu: Intel Core Ultra 5 225U
+    ram_gb: 16
+    storage_gb: 512
+    screen: 14 in Full HD+
+    condition: new
+    approx_price_usd: 1508
+    notes: New from Dell. Deal prices change often.
+    reviewed_on: 2026-12-26
   - id: dellrefurb-latitude-7440-32gb
     slot: win-laptop-heavy
     rank: 1
@@ -234,9 +234,9 @@ products:
     storage_gb: 512
     screen: 14 in Full HD+
     condition: refurbished
-    approx_price_usd: 729
+    approx_price_usd: 919
     notes: Dell Refurbished. Pick the 32 GB / 512 GB option on the page.
-    reviewed_on: 2026-12-06
+    reviewed_on: 2026-12-26
   - id: ctl-zbook-8-g1i
     slot: win-laptop-heavy
     rank: 2
@@ -251,7 +251,22 @@ products:
     condition: refurbished
     approx_price_usd: 999
     notes: Refurbished workstation with a 90-day warranty.
-    reviewed_on: 2026-12-06
+    reviewed_on: 2026-12-26
+  - id: dellrefurb-latitude-7340-32gb
+    slot: win-laptop-heavy
+    rank: 3
+    name: Dell Latitude 7340 Touch (32 GB)
+    source: dell
+    url: https://www.dellrefurbished.com/item/dell-latitude-7340-touch-000003/dell-latitude-7340-touch/1.html
+    os: Windows 11 Pro
+    cpu: Intel Core i7-1365U
+    ram_gb: 32
+    storage_gb: 512
+    screen: 13.3 in QHD+ touch
+    condition: refurbished
+    approx_price_usd: 969
+    notes: Dell Refurbished, Grade B. Pick the 32 GB / 512 GB option on the page.
+    reviewed_on: 2026-12-26
   - id: amazon-optiplex-3080-micro
     slot: win-desktop-budget
     rank: 1
@@ -265,7 +280,7 @@ products:
     condition: refurbished
     approx_price_usd: 299
     notes: Amazon Renewed, sold by Amazon. Add a monitor, keyboard, and mouse.
-    reviewed_on: 2026-12-06
+    reviewed_on: 2026-12-26
   - id: amazon-optiplex-5070-micro
     slot: win-desktop-budget
     rank: 2
@@ -279,49 +294,49 @@ products:
     condition: refurbished
     approx_price_usd: 263
     notes: Amazon Renewed with a 90-day guarantee. Older model.
-    reviewed_on: 2026-12-06
-  - id: dellrefurb-optiplex-7010-sff
+    reviewed_on: 2026-12-26
+  - id: dellrefurb-optiplex-7010-micro
     slot: win-desktop-mid
     rank: 1
+    name: Dell OptiPlex 7010 Micro
+    source: dell
+    url: https://www.dellrefurbished.com/item/dell-optiplex-7010-mff-000058/dell-optiplex-7010-mff/1.html
+    os: Windows 11 Pro
+    cpu: Intel Core i5-13500T
+    ram_gb: 16
+    storage_gb: 512
+    condition: refurbished
+    approx_price_usd: 959
+    notes: Dell Refurbished, Grade B. Pick the i5-13500T, 16 GB / 512 GB option on the page.
+    reviewed_on: 2026-12-26
+  - id: dellrefurb-optiplex-7010-plus-micro
+    slot: win-desktop-mid
+    rank: 2
+    name: Dell OptiPlex 7010 Plus Micro
+    source: dell
+    url: https://www.dellrefurbished.com/item/dell-optiplex-7010-plus-mff-000030/dell-optiplex-7010-plus-mff/1.html
+    os: Windows 11 Pro
+    cpu: Intel Core i5-13600T
+    ram_gb: 16
+    storage_gb: 512
+    condition: refurbished
+    approx_price_usd: 959
+    notes: Dell Refurbished, Grade B. Pick the i5-13600T, 16 GB / 512 GB option on the page.
+    reviewed_on: 2026-12-26
+  - id: dellrefurb-optiplex-7010-sff-b
+    slot: win-desktop-mid
+    rank: 3
     name: Dell OptiPlex 7010 Small Form Factor
     source: dell
-    url: https://www.dellrefurbished.com/item/dell-optiplex-7010-sff-000022/dell-optiplex-7010-sff/1.html
+    url: https://www.dellrefurbished.com/item/dell-optiplex-7010-sff-000023/dell-optiplex-7010-sff/1.html
     os: Windows 11 Pro
     cpu: Intel Core i5-13500
     ram_gb: 16
     storage_gb: 512
     condition: refurbished
-    approx_price_usd: 640
-    notes: Dell Refurbished. Pick the 16 GB / 512 GB option on the page.
-    reviewed_on: 2026-12-06
-  - id: dellrefurb-optiplex-7000-sff
-    slot: win-desktop-mid
-    rank: 2
-    name: Dell OptiPlex 7000 Small Form Factor
-    source: dell
-    url: https://www.dellrefurbished.com/item/dell-optiplex-7000-sff-000052/dell-optiplex-7000-sff/1.html
-    os: Windows 11 Pro
-    cpu: Intel Core i7-12700
-    ram_gb: 16
-    storage_gb: 512
-    condition: refurbished
-    approx_price_usd: 939
-    notes: Dell Refurbished. Pick the 16 GB / 512 GB option on the page.
-    reviewed_on: 2026-12-06
-  - id: ctl-xps-8950
-    slot: win-desktop-mid
-    rank: 3
-    name: Dell XPS 8950 Tower
-    source: ctl
-    url: https://reuse.ctl.net/products/dell-xps-8950-mid-tower-core-i7-12700-512gb-16gb-win-11-pro
-    os: Windows 11 Pro
-    cpu: Intel Core i7-12700
-    ram_gb: 16
-    storage_gb: 512
-    condition: refurbished
-    approx_price_usd: 699
-    notes: Refurbished with a 90-day warranty.
-    reviewed_on: 2026-12-06
+    approx_price_usd: 959
+    notes: Dell Refurbished, Grade B. Pick the i5-13500, 16 GB / 512 GB option on the page.
+    reviewed_on: 2026-12-26
   - id: dell-pro-slim-qcs1250
     slot: win-desktop-high
     rank: 1
@@ -364,23 +379,9 @@ products:
     approx_price_usd: 1819
     notes: New from Dell. Has a DVD drive. Monitor not included.
     reviewed_on: 2026-12-26
-  - id: ctl-optiplex-tower-plus-7010
-    slot: win-desktop-heavy
-    rank: 1
-    name: Dell OptiPlex Tower Plus 7010
-    source: ctl
-    url: https://reuse.ctl.net/products/dell-optiplex-plus-7010-core-i9-13900-24-core-512gb-32gb-w11p-rtx-3050-8gb
-    os: Windows 11 Pro
-    cpu: Intel Core i9-13900, RTX 3050
-    ram_gb: 32
-    storage_gb: 512
-    condition: refurbished
-    approx_price_usd: 999
-    notes: Refurbished with a 90-day warranty.
-    reviewed_on: 2026-12-06
   - id: dell-pro-micro-32gb
     slot: win-desktop-heavy
-    rank: 2
+    rank: 1
     name: Dell Pro Micro Desktop (32 GB)
     source: dell
     url: https://www.dell.com/en-us/shop/desktop-computers/spd/dellpromicroqcm1250/ttghf5_so_27
@@ -389,9 +390,9 @@ products:
     ram_gb: 32
     storage_gb: 512
     condition: new
-    approx_price_usd: 2027
-    notes: New from Dell.
-    reviewed_on: 2026-12-06
+    approx_price_usd: 2387
+    notes: New from Dell. Very small. Monitor not included.
+    reviewed_on: 2026-12-26
   - id: apple-refurb-mba-13-m5
     slot: mac-laptop-office
     rank: 1
@@ -406,7 +407,7 @@ products:
     condition: refurbished
     approx_price_usd: 1099
     notes: Apple Certified Refurbished with a 1-year warranty.
-    reviewed_on: 2026-12-06
+    reviewed_on: 2026-12-26
   - id: apple-mba-13-m5
     slot: mac-laptop-office
     rank: 2
@@ -421,7 +422,7 @@ products:
     condition: new
     approx_price_usd: 1299
     notes: New from Apple.
-    reviewed_on: 2026-12-06
+    reviewed_on: 2026-12-26
   - id: apple-refurb-mba-15-m5
     slot: mac-laptop-office
     rank: 3
@@ -436,25 +437,10 @@ products:
     condition: refurbished
     approx_price_usd: 1269
     notes: Apple Certified Refurbished. Bigger screen.
-    reviewed_on: 2026-12-06
-  - id: apple-refurb-mbp-14-m5
-    slot: mac-laptop-heavy
-    rank: 1
-    name: MacBook Pro 14 in (M5), refurbished
-    source: apple
-    url: https://www.apple.com/shop/product/g1kj2ll/a/Refurbished-14-inch-MacBook-Pro-Apple-M5-chip-with-10%E2%80%91Core-CPU-and-10%E2%80%91Core-GPU-Nano-texture-display-Space-Black
-    os: macOS
-    cpu: Apple M5
-    ram_gb: 16
-    storage_gb: 1024
-    screen: 14.2 in
-    condition: refurbished
-    approx_price_usd: 1739
-    notes: Apple Certified Refurbished. 1 TB storage.
-    reviewed_on: 2026-12-06
+    reviewed_on: 2026-12-26
   - id: apple-mbp-14-m6
     slot: mac-laptop-heavy
-    rank: 2
+    rank: 1
     name: MacBook Pro 14 in (M6)
     source: apple
     url: https://www.apple.com/shop/buy-mac/macbook-pro/14-inch-space-black-standard-display-apple-m6-chip-12-core-cpu-12-core-gpu-16gb-memory-1tb-storage
@@ -466,7 +452,22 @@ products:
     condition: new
     approx_price_usd: 1999
     notes: New from Apple. 1 TB storage.
-    reviewed_on: 2026-12-06
+    reviewed_on: 2026-12-26
+  - id: apple-refurb-mbp-14-m5-pro
+    slot: mac-laptop-heavy
+    rank: 2
+    name: MacBook Pro 14 in (M5 Pro), refurbished
+    source: apple
+    url: https://www.apple.com/shop/product/fgdr4ll/a/Refurbished-14-inch-MacBook-Pro-Apple-M5-Pro-chip-with-15%E2%80%91Core-CPU-and-16%E2%80%91Core-GPU-Space-Black
+    os: macOS
+    cpu: Apple M5 Pro
+    ram_gb: 24
+    storage_gb: 1024
+    screen: 14.2 in
+    condition: refurbished
+    approx_price_usd: 2119
+    notes: Apple Certified Refurbished. 24 GB memory and 1 TB storage.
+    reviewed_on: 2026-12-26
   - id: apple-mac-mini-m6
     slot: mac-desktop
     rank: 1
@@ -480,4 +481,4 @@ products:
     condition: new
     approx_price_usd: 1099
     notes: New from Apple. Add a monitor, keyboard, and mouse.
-    reviewed_on: 2026-12-06
+    reviewed_on: 2026-12-26
